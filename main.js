@@ -221,7 +221,7 @@ function showResults() {
 		//pass score as string
 		document.getElementById('score').innerHTML = quiz.result.score.toString();
 		//pass if more than ---
-		if (quiz.result.score > 2) {
+		if (quiz.result.score > 6) {
 			document.getElementById('pass').innerHTML ="Pass";
 		} else {
 			document.getElementById('pass').innerHTML ="Fail";
