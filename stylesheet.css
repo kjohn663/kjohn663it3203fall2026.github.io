@@ -16,7 +16,12 @@ a:hover {
     color:#14592d;
     text-decoration: underline;
 }
- 
+
+ul
+{
+    list-style-type: none;
+}
+
 /*Changed the navbar to just be vertical or horizontal depending on screen size bc I was struggling too much with the toggle.*/
 #header {
   display: flex;
