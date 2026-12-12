@@ -46,9 +46,7 @@ var Quiz = function(quizDiv, answers) {
 	this.Classes = Object({
 		QUESTION: "question", 
 		QUESTION_TITLE: "question_title",
-		QUESTION_ANSWERS: "question_answers",
-		RIGHT: "right",
-		WRONG: "wrong",
+		QUESTION_ANSWERS: "question_answers"
 	});
 
 	//identifying the HTML connection to the quiz
@@ -73,9 +71,7 @@ var Quiz = function(quizDiv, answers) {
 Quiz.Classes = Object({
     QUESTION: "question",
     QUESTION_TITLE: "question_title",
-    QUESTION_ANSWERS: "question_answers",
-    RIGHT: "right",
-    WRONG: "wrong",
+    QUESTION_ANSWERS: "question_answers"
 });
 
 //check answers function
@@ -132,11 +128,11 @@ Quiz.prototype.colourTitles = function(recall) {
 		question = this.questions[i];
 		//if result of the results array is true (answered correctly) then apply the 'right' class to the question title
 		if (this.result.results[i]) {
-			question.getElementsByClassName(Quiz.Classes.QUESTION_TITLE)[0].classList.add(Quiz.Classes.RIGHT);
+			question.getElementsByClassName(Quiz.Classes.QUESTION_TITLE)[0].classList.add('right');
 		}
 		else {
 			//if the result is false (answered incorrectly) then apply the 'wrong' class to the question title
-			question.getElementsByClassName(Quiz.Classes.QUESTION_TITLE)[0].classList.add(Quiz.Classes.WRONG);
+			question.getElementsByClassName(Quiz.Classes.QUESTION_TITLE)[0].classList.add('wrong');
 		}
 		//writing back information as an argument after attaching colour class
 		recall(this, question, i, this.result.results[i]);
@@ -151,15 +147,15 @@ Quiz.prototype.clearResults = function() {
 	//for every question, remove ALL classes
 	for (var i=0; i < this.questions.length; i++) {
 		question = this.questions[i];
-		question.getElementsByClassName(Quiz.Classes.QUESTION_TITLE)[0].classList.remove(Quiz.Classes.RIGHT);
-		question.getElementsByClassName(Quiz.Classes.QUESTION_TITLE)[0].classList.remove(Quiz.Classes.WRONG);
+		question.getElementsByClassName(Quiz.Classes.QUESTION_TITLE)[0].classList.remove('right');
+		question.getElementsByClassName(Quiz.Classes.QUESTION_TITLE)[0].classList.remove('wrong');
 		//the answers for this specific question
 		var answers = question.getElementsByTagName('input');
 		//for each answer, remove and hide all classes and elements
         for (var j = 0; j < answers.length; j++) {
 			//hide colours for selections
-            answers[j].parentNode.classList.remove(Quiz.Classes.RIGHT);
-			answers[j].parentNode.classList.remove(Quiz.Classes.WRONG);
+            answers[j].parentNode.classList.remove('right');
+			answers[j].parentNode.classList.remove('wrong');
 			//hide right answer for write-ins
             var correctAnswer = document.getElementById('inputCorrection');
 				//identify id for removal of corrected answer for write-ins
@@ -242,7 +238,7 @@ function handleAnswers(quiz, question, num, correct) {
 			//show correct answers for selections by adding the 'right' class to the proper selections
             if (answers[i].type === "checkbox" || answers[i].type === "radio"){ 
                 if (quiz.answers[num].indexOf(answers[i].value) > -1) {
-                    answers[i].parentNode.classList.add(Quiz.Classes.RIGHT);
+                    answers[i].parentNode.classList.add('right');
                 }
             } else {
 				//show correct answers for write-ins by adding a new element on the page
@@ -250,7 +246,7 @@ function handleAnswers(quiz, question, num, correct) {
 				//adding an id to the new element for identification
 				correctAnswer.id = 'inputCorrection';
 				//adding the 'right' class to the element to colour it
-                correctAnswer.classList.add(Quiz.Classes.RIGHT);
+                correctAnswer.classList.add('right');
 				//identifying the answer from the answer bank for the question number && assigns that value to the span element
                 correctAnswer.innerHTML = quiz.answers[num];
 				//adding spacing between input box && new element
