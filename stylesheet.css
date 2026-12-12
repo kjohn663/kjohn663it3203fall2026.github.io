@@ -1,10 +1,4 @@
-html{
-  -webkit-text-size-adjust:100%;
-  text-size-adjust:100%
-}
-
 body{
-  padding 10px;
   font-family: Tahoma, sans-serif;
   color: #253625;
 }
@@ -13,7 +7,15 @@ body{
 div {
   display: grid;
 }
-
+a {
+    font-family: Tahoma, sans-serif;
+    color: #253625;
+    text-decoration: none;
+}
+a:hover {
+    color:#14592d;
+    text-decoration: underline;
+}
 /* Behaviour for the nav bar toggle ul element (to open the menu) */
 #header {
   display: block;
@@ -109,7 +111,7 @@ div {
 table, th, td {
   border-collapse: collapse;
   border: 2px solid;
-  padding: 8 8 8 8 ;
+  padding: 8px 8px 8px 8px ;
 }
 
 table {
