@@ -1,111 +1,171 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <link rel="stylesheet" href="stylesheet.css">
-    <title>kjohn663</title>
-</head>
-<body>
-  
-  <!-- Navigation Header -->
-  
-  <nav id = "header">
-      <div class = "page">Home</div>
-    <ul class = "links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="key_concepts.html">Key Concepts</a></li>
-      <li><a href="history.html">History</a></li>
-      <li><a href="modern.html">Modern Browsers</a></li>
-      <li><a href="quiz.html">Quiz</a></li>
-      <li><a href="ref.html">References</a></li>
-      <li><a href="info.html">About</a></li>
-    </ul>
-  </nav>
+body{
+  font-family: Tahoma, sans-serif;
+  color: #253625;
+}
 
-<!-- Title --> 
-  <div id="title">
-    <img src="title_left.png" class = "title_left">
-    <img src="title_right.png" class = "title_right">
-    <h1>
-      All About Web Browsers
-    </h1>
-  </div>
+/* Making divs display as grid */
+div {
+  display: grid;
+}
+a {
+    font-family: Tahoma, sans-serif;
+    color: #253625;
+    text-decoration: none;
+}
+a:hover {
+    color:#14592d;
+    text-decoration: underline;
+}
+ 
+/*Changed the navbar to just be vertical or horizontal depending on screen size bc I was struggling too much with the toggle.*/
+#header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  background-color: #8db89d;
+  color: white;
+}
 
-  <!-- Abstract / Intro -->
-    <h4>Abstract</h4>
-		<p>
-		  An exploration on the history and development, modern instances and features, and current trends of web browsers.
-		</p>
-  
-  <br>
-  <br>
-  <!-- Key Terms -->
-  
-  <h4>
-    Key Terms
-  </h4>
-  <table>
-    <tr>
-      <th>Word</th>
-      <th>Meaning / Definition</th>
-    </tr>
-    <tr>
-      <td>Browser / Web Browser</td>
-      <td>Program that retrieves and displays pages from the Internet, as well as allowing for navigation of other pages via hyperlinks</td>
-    </tr>
-    <tr>
-      <td>Hyperlink</td>
-      <td>A digital reference point to other data, typically in the form of another webpage</td>
-    </tr>
-	  <tr>
-      <td>IP address</td>
-      <td>Internet Protocol address. A number that is unique to every device connected to a computer network,. Acts as a location marker for data requests / responses.</td>
-    </tr>
-	  <tr>
-      <td>DNS</td>
-      <td>Domain Name System. A way for IP addresses to be read as URLs to be readable to humans.</td>
-    </tr>
-	  <tr>
-	  <td>TCP</td>
-	  <td>Transmission Control Protocol. The way that packets are sent and received via the Internet.</td>
-	</tr>
-    <tr>
-      <td>HTTP(S)</td>
-      <td>Hypertext Transfer Protocol (Secure)</td>
-    </tr>
-    <tr>
-      <td>URL</td>
-      <td>Uniform Resource Locator</td>
-    </tr>
-    <tr>
-      <td>Cookie</td>
-      <td>Data preferences that are stored user/client - side</td>
-    </tr>
-    <tr>
-      <td>Extension / Add-on</td>
-      <td>Custom software tools and/or plugins that change how a browser behaves</td>
-    </tr>
-  </table>
-  
-  
-  <br>
-  <br>
-  <!-- Table of Contents -->
-  <h4>
-    Table of Contents
-  </h4>
-  <ul id="header">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="key_concepts.html">Key Concepts</a></li>
-      <li><a href="history.html">History</a></li>
-      <li><a href="modern.html">Modern Browsers</a></li>
-      <li><a href="quiz.html">Quiz</a></li>
-      <li><a href="ref.html">References</a></li>
-      <li><a href="info.html">About</a></li>
-    </ul>
+.links {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
 
-	<!-- Footer -->
-  <div class="footer">
-    <p>This website is a project for IT3203. More information can be found at <a href = "https://ksuweb.github.io/IT3203/">the class GitHub</a>.</p>
-  </div>
-</body>
-</html>
+/* Title CSS */
+
+#title {
+  display: grid;
+  position: relative;
+  text-align: center;
+  grid-template-columns: 1fr 1fr;
+  object-fit: cover;
+  width: 100%;
+}
+
+.title_left {
+  position: static;
+  top: 10%;
+  float: left;
+  left: 0;
+  height: 10%;
+  width: auto;
+}
+
+.title_right {
+  position: static;
+  top: 10%;
+  float: right;
+  left: 0;
+  height: 10%;
+  width: auto;
+}
+
+#title h1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Organizing Page content using grid 2/5 ratio */
+.grid_organize {
+  display: grid;
+  grid-template-columns:2fr 5fr;
+}
+
+/* CSS for Key Terms */
+table, th, td {
+  border-collapse: collapse;
+  border: 2px solid;
+  padding: 8px 8px 8px 8px ;
+}
+
+table {
+  width: 100%;
+}
+
+/* img scaling */
+img {
+  max-width: 100%;
+}
+
+/* Footer */
+.footer {
+  width: 100%;
+  background: #8db89d;
+  text-align: left;
+}
+
+.question_warning {
+    color: #f44336;
+    margin-left: 1em;
+    margin-bottom: 0.5em;
+}
+
+input[type="text"] {
+      margin: 8px;
+    }
+
+.right {
+	color: #47bf67;
+}
+
+.wrong {
+	color: #c24036;
+}
+
+.card {
+  padding: 8px;
+
+}
+
+#result {
+	display: none;
+	color: #000;
+}
+
+@media screen and (max-width: 768px) {
+  #header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .links {
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    margin-top: 1rem;
+    gap: 10px;
+  }
+  
+  input[type="radio"] {
+      transform: scale(1.5); 
+      margin: 8px;  
+      cursor: pointer;
+    }
+  
+  input[type="checkbox"] {
+      transform: scale(1.5); 
+      margin: 8px;  
+      cursor: pointer;
+    }
+    
+    
+    button[type="reset"] {
+      transform: scale(1.5); 
+      margin: 8px;
+      cursor: pointer;
+    }
+    
+    #submit {
+      transform: scale(1.5); 
+      margin: 8px;
+      cursor: pointer;
+    }
+    
+    
+}
