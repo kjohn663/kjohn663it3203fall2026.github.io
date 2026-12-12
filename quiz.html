@@ -1,171 +1,176 @@
-body{
-  font-family: Tahoma, sans-serif;
-  color: #253625;
-}
+<!DOCTYPE html>
+<html>
+  <head>
+	<script type="text/javascript" src="main.js"></script>
+    <link rel="stylesheet" href="stylesheet.css">
+    <title>kjohn663</title>
+</head>
+<body>
 
-/* Making divs display as grid */
-div {
-  display: grid;
-}
-a {
-    font-family: Tahoma, sans-serif;
-    color: #253625;
-    text-decoration: none;
-}
-a:hover {
-    color:#14592d;
-    text-decoration: underline;
-}
- 
-/*Changed the navbar to just be vertical or horizontal depending on screen size bc I was struggling too much with the toggle.*/
-#header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px;
-  background-color: #8db89d;
-  color: white;
-}
-
-.links {
-  display: flex;
-  list-style: none;
-  gap: 1.5rem;
-  margin: 0;
-  padding: 0;
-}
-
-/* Title CSS */
-
-#title {
-  display: grid;
-  position: relative;
-  text-align: center;
-  grid-template-columns: 1fr 1fr;
-  object-fit: cover;
-  width: 100%;
-}
-
-.title_left {
-  position: static;
-  top: 10%;
-  float: left;
-  left: 0;
-  height: 10%;
-  width: auto;
-}
-
-.title_right {
-  position: static;
-  top: 10%;
-  float: right;
-  left: 0;
-  height: 10%;
-  width: auto;
-}
-
-#title h1 {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-/* Organizing Page content using grid 2/5 ratio */
-.grid_organize {
-  display: grid;
-  grid-template-columns:2fr 5fr;
-}
-
-/* CSS for Key Terms */
-table, th, td {
-  border-collapse: collapse;
-  border: 2px solid;
-  padding: 8px 8px 8px 8px ;
-}
-
-table {
-  width: 100%;
-}
-
-/* img scaling */
-img {
-  max-width: 100%;
-}
-
-/* Footer */
-.footer {
-  width: 100%;
-  background: #8db89d;
-  text-align: left;
-}
-
-.question_warning {
-    color: #f44336;
-    margin-left: 1em;
-    margin-bottom: 0.5em;
-}
-
-input[type="text"] {
-      margin: 8px;
-    }
-
-.right {
-	color: #47bf67;
-}
-
-.wrong {
-	color: #c24036;
-}
-
-.card {
-  padding: 8px;
-
-}
-
-#result {
-	display: none;
-	color: #000;
-}
-
-@media screen and (max-width: 768px) {
-  #header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .links {
-    flex-direction: column;
-    width: 100%;
-    text-align: center;
-    margin-top: 1rem;
-    gap: 10px;
-  }
+ <!-- Navigation Header -->
   
-  input[type="radio"] {
-      transform: scale(1.5); 
-      margin: 8px;  
-      cursor: pointer;
-    }
+  <nav id = "header">
+      <div class = "page">Key Concepts</div>
+    <ul class = "links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="key_concepts.html">Key Concepts</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="modern.html">Modern Browsers</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+      <li><a href="ref.html">References</a></li>
+      <li><a href="info.html">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- Title --> 
+  <div id="title">
+    <img src="https://raw.githubusercontent.com/kjohn663/kjohn663it3203fall2026.github.io/refs/heads/main/title_left.png" class = "title_left">
+    <img src="https://raw.githubusercontent.com/kjohn663/kjohn663it3203fall2026.github.io/refs/heads/main/title_right.png" class = "title_right">
+    <h1>
+      All About Web Browsers
+    </h1>
+  </div>
   
-  input[type="checkbox"] {
-      transform: scale(1.5); 
-      margin: 8px;  
-      cursor: pointer;
-    }
-    
-    
-    button[type="reset"] {
-      transform: scale(1.5); 
-      margin: 8px;
-      cursor: pointer;
-    }
-    
-    #submit {
-      transform: scale(1.5); 
-      margin: 8px;
-      cursor: pointer;
-    }
-    
-    
-}
+	<!-- Quiz Results -->
+	<div id="result" class="card">
+		<span id="pass"></span>! You Scored <span id="score"></span>/10 and took <span id="elapsed"></span> seconds.
+	</div>
+	
+	<!-- Timer -->
+	<p>Quiz Timer: <span id="count">---</span> seconds</p>
+
+	<!-- Quiz Container -->
+	<form id="quiz">
+	
+		<!-- Question 1 -->
+            <div class="card question">
+                <div class="question_title">1. What does HTML stand for?</div>
+                <div class="question_answers">
+                    <ul>
+                        <li><label><input type="radio" name="q1" value="a"> HyperTool Markup Langage</label></li>
+                        <li><label><input type="radio" name="q1" value="b"> HyperText Markup Language</label></li>
+						<li><label><input type="radio" name="q1" value="c"> Hyperlinks & Text Marking Langage</label></li>
+                    </ul>
+                </div>
+            </div>
+		
+		<!-- Question 2 -->
+            <div class="card question">
+                <div class="question_title">2. Which of the following are components of a URL?</div>
+                <div class="question_answers">
+                    <ul>
+                        <li><label><input type="checkbox" name="q2" value="a"> variable</label></li>
+                        <li><label><input type="checkbox" name="q2" value="b"> protocol</label></li>
+                        <li><label><input type="checkbox" name="q2" value="c"> path</label></li>
+                        <li><label><input type="checkbox" name="q2" value="d"> chunk</label></li>
+						<li><label><input type="checkbox" name="q2" value="e"> domain</label></li>
+						<li><label><input type="checkbox" name="q2" value="f"> query string</label></li>
+						<li><label><input type="checkbox" name="q2" value="g"> fragment</label></li>
+                    </ul>
+                </div>
+            </div>
+		
+		<!-- Question 3 -->
+            <div class="card question">
+                <div class="question_title">3. What year was the WorldWideWeb created?</div>
+                <div class="question_answers">
+                    <input type="text" name="q3">
+                </div>
+            </div>
+			
+		<!-- Question 4 -->
+            <div class="card question">
+                <div class="question_title">1. IP addresses and URLs are connected using the ___</div>
+                <div class="question_answers">
+                    <ul>
+                        <li><label><input type="radio" name="q4" value="a"> DNS</label></li>
+                        <li><label><input type="radio" name="q4" value="b"> DLS</label></li>
+						<li><label><input type="radio" name="q4" value="c"> DPS</label></li>
+						<li><label><input type="radio" name="q4" value="d"> DNL</label></li>
+                    </ul>
+                </div>
+            </div>
+		
+		<!-- Question 5 -->
+            <div class="card question">
+                <div class="question_title">5. Which of the following web browsers are exclusive to a certain OS?</div>
+                <div class="question_answers">
+                    <ul>
+                        <li><label><input type="checkbox" name="q5" value="a"> Google Chrome</label></li>
+                        <li><label><input type="checkbox" name="q5" value="b"> Mozilla Firefox</label></li>
+                        <li><label><input type="checkbox" name="q5" value="c"> Internet Explorer</label></li>
+                        <li><label><input type="checkbox" name="q5" value="d"> Edge</label></li>
+						<li><label><input type="checkbox" name="q5" value="e"> Brave</label></li>
+						<li><label><input type="checkbox" name="q5" value="f"> Safari</label></li>
+                    </ul>
+                </div>
+            </div>
+			
+		<!-- Question 6 -->
+            <div class="card question">
+                <div class="question_title">6. A web browser acts as a ___ requesting information from a ___</div>
+                <div class="question_answers">
+                    <ul>
+                        <li><label><input type="radio" name="q6" value="a"> recepient, sender</label></li>
+                        <li><label><input type="radio" name="q6" value="b"> client, sender</label></li>
+						<li><label><input type="radio" name="q6" value="c"> receiver, server</label></li>
+						<li><label><input type="radio" name="q6" value="d"> client, server</label></li>
+                    </ul>
+                </div>
+            </div>
+			
+		<!-- Question 7 -->
+            <div class="card question">
+                <div class="question_title">7. Information is sent over the internet in the form of ___</div>
+                <div class="question_answers">
+                    <ul>
+                        <li><label><input type="radio" name="q7" value="a"> pulses</label></li>
+                        <li><label><input type="radio" name="q7" value="b"> parcels</label></li>
+						<li><label><input type="radio" name="q7" value="c"> packets</label></li>
+						<li><label><input type="radio" name="q7" value="d"> packers</label></li>
+                    </ul>
+                </div>
+            </div>
+			
+		<!-- Question 8 -->
+            <div class="card question">
+                <div class="question_title">8. An IPv4 address is typically ___ bits</div>
+                <div class="question_answers">
+                    <input type="text" name="q8">
+                </div>
+            </div>
+		
+		<!-- Question 9 -->
+            <div class="card question">
+                <div class="question_title">9. A clickable element that references a different webpage or file is a(n) ___</div>
+                <div class="question_answers">
+                    <input type="text" name="q9">
+                </div>
+            </div>
+			
+		<!-- Question 10 -->
+            <div class="card question">
+                <div class="question_title">10. A small software program that adds cusomization or functionality to a web browser is called a(n) ___</div>
+                <div class="question_answers">
+                    <input type="text" name="q10">
+                </div>
+            </div>
+		
+		<!-- Answer Button -->
+		<button type="button" onclick="showResults();" id = "submit">Submit</button>
+		
+		<span>&nbsp;&nbsp;&nbsp;&nbsp;</span>
+		<!-- Reset Button -->
+		<button type="reset" onclick="resetQuiz();">Reset</button>
+	</form>
+
+      
+    <br>    
+  <!-- Footer -->
+  <div class="footer">
+    <p>This website is a project for IT3203. More information can be found at <a href = "https://ksuweb.github.io/IT3203/">the class GitHub</a>.</p>
+  </div>
+  <script src="script.js"></script>
+  
+</body>
+</html>
