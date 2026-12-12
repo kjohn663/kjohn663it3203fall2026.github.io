@@ -7,20 +7,26 @@
 <body>
   
   <!-- Navigation Header -->
-	<div id = "header" class>
-		<nav id = "links">
-			<ul>
-			  <li><a href="index.html">Home</a></li>
-              <li><a href="key_concepts.html">Key Concepts</a></li>
-              <li><a href="history.html">History</a></li>
-              <li><a href="modern.html">Modern Browsers</a></li>
-              <li><a href="quiz.html">Quiz</a></li>
-              <li><a href="ref.html">References</a></li>
-              <li><a href="info.html">About</a></li>
-			</ul>
-		</nav>
-		<button id = "toggle"><p>Home</p></button> 
-	</div>
+  <nav id = "header">
+    <div id = "toggle">Home</div>
+    <ul>
+        <!-- 
+    	    PLEASE NOTE the list nesting is invalid ON PURPOSE.
+    	    When I order the list properly with the <a> tag on the inside, 
+    	    the hover button /current page continues to show at the bottom of the list,
+    	    and I don't want it to do that. I just don't think it looks good with
+    	    the button showing at the bottom. See picture attached in GitHub directory:
+    	    "navbar_list_nesting_result.png"
+	    -->
+      <a href="index.html"><li>Home</li></a>
+      <a href="key_concepts.html"><li>Key Concepts</li></a>
+      <a href="history.html"><li>History</li></a>
+      <a href="modern.html"><li>Modern Browsers</li></a>
+      <a href="quiz.html"><li>Quiz</li></a>
+      <a href="ref.html"><li>References</li></a>
+      <a href="info.html"><li>About</li></a>
+    </ul>
+  </nav>
 
 <!-- Title --> 
   <div id="title">
