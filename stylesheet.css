@@ -16,53 +16,23 @@ a:hover {
     color:#14592d;
     text-decoration: underline;
 }
-/* Behaviour for the nav bar toggle ul element (to open the menu) */
+ 
+/*Changed the navbar to just be vertical or horizontal depending on screen size bc I was struggling too much with the toggle.*/
 #header {
-  display: block;
-  width: 100%;
-  text-align:center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  background-color: #8db89d;
+  color: white;
 }
 
-#header:active ul{
-  display: block;
-}
-
-#header:active ul:hover{
-  display: block;
-}
-
-#header ul{
-  display: none;
-  position: relative;
-}
-
-#header:hover ul{
-  display: block;
-}
-
-/* display of the toggle */
-#header:active #toggle{
-  display: inline-block;
-}
-
-#toggle {
-  display: block;
-  padding: 10px;
-  width: 100%;
-}
-
-#toggle:hover {
-  background: #e6e6e6;
-}
-
-/* Behaviour and display for the individual nav links */
-#header li{
+.links {
+  display: flex;
   list-style: none;
-  padding: 10px;
-}
-
-#header li:hover {
-  background: #e6e6e6;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
 }
 
 /* Title CSS */
@@ -152,4 +122,19 @@ img {
 #result {
 	display: none;
 	color: #000;
+}
+
+@media screen and (max-width: 768px) {
+  #header {
+    flex-direction: column; /* Stacks logo above links */
+    align-items: flex-start;
+  }
+
+  .links {
+    flex-direction: column; /* Stacks links vertically */
+    width: 100%;
+    text-align: center;
+    margin-top: 1rem;
+    gap: 10px;
+  }
 }
