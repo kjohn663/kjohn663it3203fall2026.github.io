@@ -1,3 +1,5 @@
+
+
 //TIMER JAVASCRIPT
 
 //set timer 600 seconds = 10 minutes
