@@ -76,17 +76,19 @@ div {
 
 .title_left {
   position: static;
+  top: 10%;
   float: left;
   left: 0;
-  max-height: 200px;
+  height: 10%;
   width: auto;
 }
 
 .title_right {
-  position: fixed;
+  position: static;
+  top: 10%;
   float: right;
-  right: 0;
-  max-height: 200px;
+  left: 0;
+  height: 10%;
   width: auto;
 }
 
